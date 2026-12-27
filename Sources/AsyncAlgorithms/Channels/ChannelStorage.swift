@@ -1,7 +1,7 @@
 internal import Async_Channel
 internal import Lock
 
-final class ChannelStorage<Element: Sendable, Failure: Swift.Error>: Sendable {
+struct ChannelStorage<Element: Sendable, Failure: Swift.Error>: ~Copyable, Sendable {
     typealias Channel = Async.Channel<Element, Failure>
 
     struct Ends: ~Copyable {

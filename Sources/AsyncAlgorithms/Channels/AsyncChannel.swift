@@ -31,14 +31,14 @@ public final class AsyncChannel<Element: Sendable>: AsyncSequence, Sendable {
     }
 
     public func makeAsyncIterator() -> Iterator {
-        Iterator(storage: self.storage)
+        Iterator(channel: self)
     }
 
     public struct Iterator: AsyncIteratorProtocol {
-        let storage: ChannelStorage<Element, Never>
+        let channel: AsyncChannel<Element>
 
         public mutating func next() async -> Element? {
-            await self.storage.next()
+            await self.channel.storage.next()
         }
     }
 }

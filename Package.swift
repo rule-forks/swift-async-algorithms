@@ -77,8 +77,7 @@ let package = Package(
                 .product(name: "BasicContainers", package: "swift-collections", condition: .when(traits: ["UnstableAsyncStreaming"])),
                 .product(name: "ContainersPreview", package: "swift-collections", condition: .when(traits: ["UnstableAsyncStreaming"])),
                 .product(name: "DequeModule", package: "swift-collections", condition: .when(traits: ["UnstableAsyncStreaming"])),
-            ],
-            exclude: ["NNNN-async-streaming.md"]
+            ]
         ),
         .target(
             name: "AsyncSequenceValidation",
