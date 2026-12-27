@@ -4,42 +4,43 @@ internal import Lock
 struct ChannelStorage<Element: Sendable, Failure: Swift.Error>: ~Copyable, Sendable {
     typealias Channel = Async.Channel<Element, Failure>
 
-    struct Ends: ~Copyable {
-        let sender: Channel.Sender
-        let receiver: Channel.Receiver.Shared
-    }
-
     struct State: ~Copyable {
-        var ends: Ends?
+        var sender: Channel.Sender?
         var failure: Failure?
     }
 
-    // SAFETY: `finish()` and `fail(_:)` are synchronous, so an actor cannot hold the ends; the ends and the error change together, which an atomic cannot do.
+    let receiver: Channel.Receiver.Held
+
+    // SAFETY: `finish()` and `fail(_:)` are synchronous, so an actor cannot hold the sender; the sender and the error change together, which an atomic cannot do.
     let state: Lock<State>
 
     init() {
         let ends = Channel.ends(capacity: .zero)
-        state = Lock(State(ends: Ends(sender: ends.sender, receiver: ends.receiver.share()), failure: nil))
+        receiver = ends.receiver.hold()
+        state = Lock(State(sender: ends.sender, failure: nil))
     }
+}
 
+extension ChannelStorage {
     func send(element: Element) async {
-        guard let sender = state.withLock({ $0.ends?.sender.another() }) else { return }
+        guard let sender = state.withLock({ $0.sender?.another() }) else { return }
         if case .refused(let element, .full) = sender.offer(element) { _ = await sender.send(element) }
         sender.finish()
     }
 
     func finish(error: Failure? = nil) {
-        let ends = state.withLock { state -> Ends? in
-            guard let ends = state.ends.take() else { return nil }
-            if !ends.sender.isAwaited { state.failure = error }
-            return ends
+        let sender = state.withLock { state -> Channel.Sender? in
+            guard let sender = state.sender.take() else { return nil }
+            if !sender.isAwaited { state.failure = error }
+            return sender
         }
-        guard let ends else { return }
-        if let error, ends.sender.isAwaited { ends.sender.fail(error) } else { ends.sender.finish() }
+        guard let sender else { return }
+        if let error, sender.isAwaited { sender.fail(error) } else { sender.finish() }
+        receiver.abandon()
     }
 
     func next() async throws(Failure) -> Element? {
-        if let receiver = state.withLock({ $0.ends?.receiver }) {
+        if state.withLock({ $0.sender != nil }) {
             if let element = receiver.poll() { return element }
             do throws(Channel.Interruption) {
                 if let element = try await receiver.next() { return element }
