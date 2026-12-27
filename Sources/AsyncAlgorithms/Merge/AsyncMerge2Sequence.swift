@@ -56,7 +56,7 @@ extension AsyncMerge2Sequence: AsyncSequence {
     @available(AsyncAlgorithms 1.0, *)
     public func makeAsyncIterator() -> Iterator {
         Iterator(
-            iterator: Async.Sequence.Merge(first: Async.Sequence.Source(base: base1) { $0 }, second: Async.Sequence.Source(base: base2) { $0 }).makeAsyncIterator()
+            iterator: Async.Sequence.Merge(first: Throwing(base: base1), second: Throwing(base: base2)).makeAsyncIterator()
         )
     }
 }

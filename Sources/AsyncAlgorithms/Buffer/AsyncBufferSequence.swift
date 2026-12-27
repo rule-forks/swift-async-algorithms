@@ -28,6 +28,7 @@ extension AsyncSequence where Self: Sendable {
 public struct AsyncBufferSequence<Base: AsyncSequence & Sendable>: AsyncSequence {
     enum StorageType {
         case transparent(Base.AsyncIterator)
+        case unread(Async.Sequence.Buffer<Transferred<Base>>)
         case buffered(Async.Sequence.Buffer<Transferred<Base>>.AsyncIterator)
     }
 
@@ -48,16 +49,17 @@ public struct AsyncBufferSequence<Base: AsyncSequence & Sendable>: AsyncSequence
         case .bufferingNewest(let limit): bound = .newest(Cardinal(UInt(limit)))
         case .bufferingOldest(let limit): bound = .oldest(Cardinal(UInt(limit)))
         }
-        return Iterator(
-            storageType: .buffered(Async.Sequence.Buffer(base: Transferred(base: self.base), bound: bound).makeAsyncIterator())
-        )
+        return Iterator(storageType: .unread(Async.Sequence.Buffer(base: Transferred(base: self.base), bound: bound)))
     }
 
     public struct Iterator: AsyncIteratorProtocol {
         var storageType: StorageType
 
         public mutating func next() async rethrows -> Element? {
+            if case .unread(let buffer) = self.storageType { self.storageType = .buffered(buffer.makeAsyncIterator()) }
             switch self.storageType {
+            case .unread: return nil
+
             case .transparent(var iterator):
                 let element = try await iterator.next()
                 self.storageType = .transparent(iterator)

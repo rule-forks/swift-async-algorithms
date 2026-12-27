@@ -52,14 +52,14 @@ where
     public func makeAsyncIterator() -> AsyncIterator {
         Iterator(
             iterator: Async.Sequence.Combine(
-                Async.Sequence.Source(base: base1) { $0 },
-                Async.Sequence.Source(base: base2) { $0 }
+                Async.Sequence.Source(base: Throwing(base: base1)) { $0 },
+                Async.Sequence.Source(base: Throwing(base: base2)) { $0 }
             ).makeAsyncIterator()
         )
     }
 
     public struct Iterator: AsyncIteratorProtocol {
-        var iterator: Async.Sequence.Combine<any Swift.Error, Base1, Base2>.AsyncIterator
+        var iterator: Async.Sequence.Combine<any Swift.Error, Throwing<Base1>, Throwing<Base2>>.AsyncIterator
 
         public mutating func next() async rethrows -> Element? {
             try await iterator.outcome()._rethrowGet()

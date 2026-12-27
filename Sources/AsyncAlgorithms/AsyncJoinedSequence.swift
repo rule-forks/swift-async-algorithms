@@ -31,10 +31,10 @@ public struct AsyncJoinedSequence<Base: AsyncSequence>: AsyncSequence where Base
     @frozen
     public struct Iterator: AsyncIteratorProtocol {
         @usableFromInline
-        var iterator: Async.Sequence.Join<Async.Sequence.Map<Async.Sequence.Failing<Base, any Swift.Error>, Async.Sequence.Failing<Base.Element, any Swift.Error>>>.AsyncIterator
+        var iterator: Async.Sequence.Join<ThrowingSegments<Base>>.AsyncIterator
 
         @usableFromInline
-        init(iterator: Async.Sequence.Join<Async.Sequence.Map<Async.Sequence.Failing<Base, any Swift.Error>, Async.Sequence.Failing<Base.Element, any Swift.Error>>>.AsyncIterator) {
+        init(iterator: Async.Sequence.Join<ThrowingSegments<Base>>.AsyncIterator) {
             self.iterator = iterator
         }
 
@@ -55,9 +55,7 @@ public struct AsyncJoinedSequence<Base: AsyncSequence>: AsyncSequence where Base
     @inlinable
     public func makeAsyncIterator() -> Iterator {
         Iterator(
-            iterator: Async.Sequence.Join(
-                base: Async.Sequence.Map(base: Async.Sequence.Failing(base: base) { $0 }) { Async.Sequence.Failing(base: $0) { $0 } }
-            ).makeAsyncIterator()
+            iterator: Async.Sequence.Join(base: ThrowingSegments(base: base)).makeAsyncIterator()
         )
     }
 }

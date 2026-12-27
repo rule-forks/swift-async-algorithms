@@ -66,9 +66,9 @@ extension AsyncMerge3Sequence: AsyncSequence {
     public func makeAsyncIterator() -> Iterator {
         Iterator(
             iterator: Async.Sequence.Merge(
-                first: Async.Sequence.Source(base: base1) { $0 },
-                second: Async.Sequence.Source(base: base2) { $0 },
-                third: Async.Sequence.Source(base: base3) { $0 }
+                first: Throwing(base: base1),
+                second: Throwing(base: base2),
+                third: Throwing(base: base3)
             ).makeAsyncIterator()
         )
     }
