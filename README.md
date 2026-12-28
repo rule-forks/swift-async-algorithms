@@ -24,7 +24,7 @@ Code that is written against Apple's library builds against this one when its ma
 | `AsyncTimerSequence` | Apple's code: it gives the moment it woke, and takes an interval of zero or less. That of async-sequence gives the planned moment and refuses such an interval |
 | `throttle` | Apple's code: it starts no timer and measures when an element arrives |
 | `share` | Apple's code: it holds the source back for the slowest reader. The broadcast of async drops old elements or keeps all, and holds no source back |
-| `MultiProducerSingleConsumerAsyncChannel` | Apple's code: after a stop it lets producers go on as soon as fewer elements wait than the high mark, and async only below the low mark. It also calls back at termination and takes a batch as one |
+| `MultiProducerSingleConsumerAsyncChannel` | Apple's code: after a stop it lets producers go on as soon as fewer elements wait than the high mark, and async only below the low mark. It also calls back at termination and takes a batch as one. Its elements and producers wait in the `UniqueDeque` of the [fork of swift-collections](https://github.com/rule-forks/swift-collections): its `Deque` allocates once more than Apple's |
 | `AsyncBufferedByteIterator` | Apple's code: rule.codes has no iterator of bytes over a read function |
 | The initializers of `Array`, `Dictionary` and `Set` from an asynchronous sequence | Apple's code |
 | `AsyncSequenceValidation`, `AsyncAlgorithms_XCTest` | Apple's code, which its tests run on |
