@@ -1,8 +1,8 @@
 # swift-async-algorithms
 
-Building this package gives a work under the AGPL 3.0 (`LICENSE`) or under rule.codes' commercial licence, sold at https://rule.codes.
+A fork of [apple/swift-async-algorithms](https://github.com/apple/swift-async-algorithms) 1.1.7: its API over rule.codes' packages. Not affiliated with apple.
 
-A fork of `apple/swift-async-algorithms`. Not affiliated with `apple`.
+The original is the work of apple, under the Apache 2.0 licence, and is available at the link above. Its code in this fork keeps that licence and its notice (`LICENSE-APACHE`). rule.codes' own code is under the AGPL 3.0 only, so the package as a whole is under the AGPL 3.0 (`LICENSE`), or under the [commercial licence](https://rule.codes/licence), which is not on sale yet.
 
 The API of Apple's [swift-async-algorithms](https://github.com/apple/swift-async-algorithms) 1.1.7, over rule.codes' [async-sequence](https://github.com/rule-codes/async-sequence) and [async](https://github.com/rule-codes/async). An operator that those packages do not give with Apple's behaviour holds Apple's code, and the table says why.
 
@@ -77,6 +77,11 @@ The fork's own tests, in `Fork Tests`, compare the operators, and the readers, w
 
 No rule.codes package depends on this one.
 
+## Notice
+
+The names, tests and the code marked above as Apple's are Apple's and the Swift project authors', under the Apache 2.0 licence with Runtime Library Exception in `LICENSE-APACHE`. Each file that comes from the upstream keeps its header, and a changed one says so.
+
 ## License
 
-This package's own code is under AGPL 3.0 only, in `LICENSE`. rule.codes sells a commercial licence for it at https://rule.codes. The names, tests and the code marked above as Apple's are Apple's and the Swift project authors', under the Apache 2.0 licence with Runtime Library Exception in `LICENSE-APACHE`. Each file that comes from the upstream keeps its header, and a changed one says so.
+- rule.codes' own code: the AGPL 3.0 only (`LICENSE`), or the [commercial licence](https://rule.codes/licence), which is not on sale yet.
+- The original's code: the Apache 2.0 licence (`LICENSE-APACHE`).
