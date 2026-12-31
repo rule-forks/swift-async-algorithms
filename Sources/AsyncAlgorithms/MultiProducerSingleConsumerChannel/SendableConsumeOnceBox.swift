@@ -30,8 +30,7 @@
 
         @inlinable
         consuming func take() -> sending Wrapped {
-            nonisolated(unsafe) let value: Wrapped
-            value = self.wrapped.take() ?? { preconditionFailure("The element was taken twice") }()
+            nonisolated(unsafe) let value = self.wrapped.take() ?? { preconditionFailure("The element was taken twice") }()
             return value
         }
     }
