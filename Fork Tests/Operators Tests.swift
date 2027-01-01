@@ -1,4 +1,5 @@
 import AsyncAlgorithms
+import Clock_Concurrency
 import Testing
 
 private struct Seed: RandomNumberGenerator {
@@ -91,7 +92,7 @@ private struct Boxes: AsyncSequence, Sendable {
 private struct Mine {}
 
 extension AsyncSequence {
-    fileprivate func debounced<Timer: Clock>(for pause: Timer.Duration, clock: Timer) -> Mine { Mine() }
+    fileprivate func debounced<Timer: _Concurrency::Clock>(for pause: Timer.Duration, clock: Timer) -> Mine { Mine() }
     fileprivate func merged<Other: AsyncSequence>(with other: Other) -> Mine { Mine() }
     fileprivate func pairs() -> Mine { Mine() }
 }
@@ -301,7 +302,7 @@ struct `Operators Tests` {
     @Test
     func `a project's own helpers on AsyncSequence are not ambiguous`() {
         let base = AsyncStream<Int> { $0.finish() }
-        #expect(type(of: base.debounced(for: .seconds(1), clock: ContinuousClock())) == Mine.self)
+        #expect(type(of: base.debounced(for: .seconds(1), clock: Clock.Immediate())) == Mine.self)
         #expect(type(of: base.merged(with: base)) == Mine.self)
         #expect(type(of: base.pairs()) == Mine.self)
     }

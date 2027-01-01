@@ -56,6 +56,7 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "UnstableContainersPreview", condition: .when(traits: ["UnstableAsyncStreaming"]))]
         ),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -119,9 +120,11 @@ let package = Package(
             dependencies: [
                 .target(name: "AsyncAlgorithms"),
                 .target(name: "AsyncStreaming"),
+                .product(name: "Clock Concurrency", package: "clock"),
                 .product(name: "BasicContainers", package: "swift-collections", condition: .when(traits: ["UnstableAsyncStreaming"])),
                 .product(name: "ContainersPreview", package: "swift-collections", condition: .when(traits: ["UnstableAsyncStreaming"])),
                 .product(name: "DequeModule", package: "swift-collections", condition: .when(traits: ["UnstableAsyncStreaming"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["UnstableAsyncStreaming"])),
             ],
             path: "Fork Tests"
         ),

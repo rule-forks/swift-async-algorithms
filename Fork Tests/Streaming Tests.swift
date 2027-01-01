@@ -3,6 +3,7 @@
     import BasicContainers
     import ContainersPreview
     import DequeModule
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     private struct Seed: RandomNumberGenerator {
@@ -34,7 +35,7 @@
         let capacity: Int
     }
 
-    @Suite(.timeLimit(.minutes(1)))
+    @Suite(.hang)
     struct `Streaming Tests` {
         private static func pieces(_ seed: inout Seed) -> [[Int]] {
             var next = 0
